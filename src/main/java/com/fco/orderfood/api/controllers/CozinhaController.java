@@ -1,16 +1,17 @@
 package com.fco.orderfood.api.controllers;
 
+import com.fco.orderfood.api.model.CozinhasXmlWrapper;
 import com.fco.orderfood.domain.model.Cozinha;
 import com.fco.orderfood.repositories.CozinhaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 // GET /cozinhas HTTP/1.1
-
 @RestController
 @RequestMapping("/cozinhas")
 public class CozinhaController {
@@ -18,10 +19,16 @@ public class CozinhaController {
     @Autowired
     private CozinhaRepository cozinhaRepository;
 
-    @GetMapping
+    @GetMapping()
     public ResponseEntity<List<Cozinha>> listar() {
         List<Cozinha> cozinhas = cozinhaRepository.listar();
         return new ResponseEntity<>(cozinhas, HttpStatus.OK);
+    }
+
+    @GetMapping(produces = {MediaType.APPLICATION_XML_VALUE})
+    public ResponseEntity<CozinhasXmlWrapper> listarXml() {
+        CozinhasXmlWrapper cozinhasXmlWrappers = new CozinhasXmlWrapper(cozinhaRepository.listar());
+        return new ResponseEntity<>(cozinhasXmlWrappers, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
