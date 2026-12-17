@@ -1,4 +1,4 @@
-package com.fco.orderfood.repositories;
+package com.fco.orderfood.domain.repository;
 
 import com.fco.orderfood.domain.model.Restaurante;
 

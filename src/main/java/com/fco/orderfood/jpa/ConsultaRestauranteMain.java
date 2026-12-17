@@ -2,7 +2,7 @@ package com.fco.orderfood.jpa;
 
 import com.fco.orderfood.OrderfoodApplication;
 import com.fco.orderfood.domain.model.Restaurante;
-import com.fco.orderfood.repositories.RestauranteRepository;
+import com.fco.orderfood.domain.repository.RestauranteRepository;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ApplicationContext;

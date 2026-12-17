@@ -1,7 +1,7 @@
 package com.fco.orderfood.infrastructure.repositories;
 
 import com.fco.orderfood.domain.model.Restaurante;
-import com.fco.orderfood.repositories.RestauranteRepository;
+import com.fco.orderfood.domain.repository.RestauranteRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;

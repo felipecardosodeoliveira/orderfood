@@ -1,4 +1,4 @@
-package com.fco.orderfood.repositories;
+package com.fco.orderfood.domain.repository;
 
 import com.fco.orderfood.domain.model.Cozinha;
 
@@ -9,5 +9,5 @@ public interface CozinhaRepository {
     Cozinha cadastrar(Cozinha cozinha);
     Cozinha buscarPorId(Long id);
     Cozinha alterar(Cozinha cozinha, Long id);
-    void remover(Cozinha cozinha);
+    void remover(Long id);
 }
