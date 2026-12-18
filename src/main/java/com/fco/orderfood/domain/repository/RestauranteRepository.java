@@ -8,6 +8,6 @@ public interface RestauranteRepository {
     List<Restaurante> listar();
     Restaurante cadastrar(Restaurante restaurante);
     Restaurante buscarPorId(Long id);
-    Restaurante alterar(Restaurante restaurante, Long id);
+    Restaurante alterar(Restaurante restaurante);
     void remover(Restaurante restaurante);
 }

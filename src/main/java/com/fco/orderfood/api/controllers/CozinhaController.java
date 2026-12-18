@@ -1,14 +1,11 @@
 package com.fco.orderfood.api.controllers;
 
-import com.fco.orderfood.api.model.CozinhasXmlWrapper;
 import com.fco.orderfood.domain.exceptions.EntidadeNaoEncontradaException;
 import com.fco.orderfood.domain.model.Cozinha;
-import com.fco.orderfood.domain.repository.CozinhaRepository;
 import com.fco.orderfood.domain.service.CozinhaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,12 +23,6 @@ public class CozinhaController {
     public ResponseEntity<List<Cozinha>> listar() {
         List<Cozinha> cozinhas = cozinhaService.listar();
         return ResponseEntity.status(HttpStatus.OK).body(cozinhas);
-    }
-
-    @GetMapping(produces = {MediaType.APPLICATION_XML_VALUE})
-    public ResponseEntity<CozinhasXmlWrapper> listarXml() {
-        CozinhasXmlWrapper cozinhasXmlWrappers = new CozinhasXmlWrapper(cozinhaService.listar());
-        return new ResponseEntity<>(cozinhasXmlWrappers, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
